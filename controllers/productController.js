@@ -34,12 +34,14 @@ export const findProduct= async (req,res) =>{
         })
     }
 }
+
+
 export const updateProduct= async (req,res)=>{
     try{
 
         const productid= req.params.id
         const{name, brand,price}= req.body
-        const result= await Product.findByIdAndUpdate(id,{
+        const result= await Product.findByIdAndUpdate(productid,{
          name: name,
          brand: brand,
          price: price   
@@ -58,6 +60,8 @@ export const updateProduct= async (req,res)=>{
         })
     }
 }
+
+
 
 // export const deleteProduct= async (req,res) =>{
 //     try{

@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 
 const connectdb= async()=>{
 try{
-await mongoose.connect('mongodb+srv://mamata:mangodb@cluster0.p9tmles.mongodb.net/?appName=Cluster0')
+await mongoose.connect(process.env.MONGO_URL)
 console.log("DATABASE connected successfully");
 }
 catch(error){

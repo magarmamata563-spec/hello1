@@ -60,7 +60,7 @@ export const login =async (req,res) =>{
          }
          const token= jwt.sign(payLoad,"thisissecretpassword")
 
-         res.cookie('autToken',token)
+         res.cookie('authToken',token)
 
 
          return res.status(200).json({

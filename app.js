@@ -5,11 +5,17 @@ import connectdb, { sum } from "./config/db.js";
 import authRoute from './routes/uthRoute.js'
 import { productRoute } from "./routes/productRoute.js";
 import User from "./models/user.js";
+import { configDotenv } from "dotenv";
+import cookieParser from "cookie-parser";
 
 
 
 const app=express()
 app.use(express.json())
+
+configDotenv()
+
+app.use(cookieParser())
 
  connectdb();
 sum() ;
@@ -17,6 +23,8 @@ sum() ;
 
 
 app.use('/auth',authRoute)
+
+
 
 app.use('/product', productRoute)
 
